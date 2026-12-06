@@ -106,9 +106,9 @@ print("Orders with no matching Product:", orphan_products)
 # Should both print 0 if data is clean
 
 
-# ================================================================
+# ===============================================================
 # CELL 7: Write Silver tables back to Lakehouse
-# ================================================================
+# ===============================================================
 df_orders_clean.write.mode("overwrite").format("delta").saveAsTable("Silver_Orders")
 df_customers_clean.write.mode("overwrite").format("delta").saveAsTable("Silver_Customers")
 df_products_clean.write.mode("overwrite").format("delta").saveAsTable("Silver_Products")
