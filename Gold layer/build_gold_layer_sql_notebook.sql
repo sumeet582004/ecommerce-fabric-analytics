@@ -56,9 +56,10 @@ SELECT
     ROW_NUMBER() OVER (ORDER BY Payment_Method) AS Payment_Method_Key,
     Payment_Method
 FROM (
-    SELECT explode(array('COD', 'UPI', 'Credit/Debit Card', 'Wallet')) AS Payment_Method
+    SELECT DISTINCT Payment_Method
+    FROM Silver_Orders
+    WHERE Payment_Method IS NOT NULL
 )
-
 
 -- ===================== CELL 5: Fact_Orders =====================
 -- Execute this cell after Cells 2, 3, and 4 because
