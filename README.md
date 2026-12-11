@@ -109,21 +109,41 @@ Full column-level documentation is in the [BRD](./Documentation/BRD_Ecommerce_Fa
 The semantic model has 22+ measures across Sales, Fulfillment, Customer, and Discount folders, plus time intelligence (YoY/MoM growth). A few flagship ones:
 
 ```dax
-Cancellation Rate =
-DIVIDE([Cancelled Orders], [Total Orders])
+## Key DAX Measures
 
-Customer Lifetime Value =
-DIVIDE([Total Revenue], [Total Customers])
+### 1. Cancellation Rate
+Share of orders that were cancelled. I split it by payment method and city tier to find the risk (COD vs UPI).
+```dax
+Cancelled Orders = SUM(fact_orders[Is_Cancelled])
 
-YoY Revenue Growth % =
-VAR LatestDate = CALCULATE(MAX(dim_date[Date]), ALL(dim_date))
-VAR CurrentYearRev = CALCULATE([Total Revenue], FILTER(ALL(dim_date), YEAR(dim_date[Date]) = YEAR(LatestDate)))
-VAR PrevYearRev = CALCULATE([Total Revenue], FILTER(ALL(dim_date), YEAR(dim_date[Date]) = YEAR(LatestDate) - 1))
-RETURN DIVIDE(CurrentYearRev - PrevYearRev, PrevYearRev)
+Cancellation Rate = DIVIDE([Cancelled Orders], [Total Orders])
+```
 
+### 2. On-Time Delivery %
+Share of delivered orders that met the promised delivery time.
+```dax
+On-Time Deliveries =
+CALCULATE(COUNTROWS(fact_orders), fact_orders[Delivery_On_Time] = "Yes")
+
+On-Time Delivery % = DIVIDE([On-Time Deliveries], [Delivered Orders])
+```
+
+### 3. Repeat Customers
+Customers with more than one order. Uses a variable and SUMMARIZE to count orders per customer.
+```dax
 Repeat Customers =
-VAR CustOrders = SUMMARIZE(fact_orders, fact_orders[Customer_Key], "OrderCount", COUNTROWS(fact_orders))
-RETURN COUNTROWS(FILTER(CustOrders, [OrderCount] > 1))
+VAR CustOrders =
+    SUMMARIZE(fact_orders, fact_orders[Customer_Key],
+              "OrderCount", COUNTROWS(fact_orders))
+RETURN
+    COUNTROWS(FILTER(CustOrders, [OrderCount] > 1))
+```
+
+### 4. Gross Margin %
+Profit as a share of revenue. Profit_Amount is calculated in the Gold layer (final amount minus cost price times quantity).
+```dax
+Gross Margin % = DIVIDE([Total Profit], [Total Revenue])
+```
 ```
 
 ---
