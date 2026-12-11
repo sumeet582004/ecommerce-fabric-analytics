@@ -170,4 +170,7 @@ This report is connected live to a Microsoft Fabric Direct Lake semantic model, 
 
 ## Author
 
-Sumit Kale — [LinkedIn](https://www.linkedin.com/in/sumit-kale-773704261) · [GitHub](https://github.com/sumeet582004)
+## Author
+
+Sumit Kale — [LinkedIn](https://www.linkedin.com/in/sumit-kale-773704261) 
+[GitHub](https://github.com/sumeet582004)
