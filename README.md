@@ -144,7 +144,6 @@ Profit as a share of revenue. Profit_Amount is calculated in the Gold layer (fin
 ```dax
 Gross Margin % = DIVIDE([Total Profit], [Total Revenue])
 ```
-```
 
 ---
 
