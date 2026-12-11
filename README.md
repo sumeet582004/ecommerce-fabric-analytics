@@ -128,6 +128,22 @@ CALCULATE(COUNTROWS(fact_orders), fact_orders[Delivery_On_Time] = "Yes")
 On-Time Delivery % = DIVIDE([On-Time Deliveries], [Delivered Orders])
 ```
 
+### 5. Revenue Growth: Year-over-Year and Month-over-Month
+Compares revenue with the same period last year (YoY) and with the previous month (MoM). Both need a continuous date table marked as a Date Table.
+```dax
+Previous Year Revenue =
+CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(dim_date[Date]))
+
+YoY Revenue Growth % =
+DIVIDE([Total Revenue] - [Previous Year Revenue], [Previous Year Revenue])
+
+Previous Month Revenue =
+CALCULATE([Total Revenue], PREVIOUSMONTH(dim_date[Date]))
+
+MoM Revenue Growth % =
+DIVIDE([Total Revenue] - [Previous Month Revenue], [Previous Month Revenue])
+```
+
 ### 3. Repeat Customers
 Customers with more than one order. Uses a variable and SUMMARIZE to count orders per customer.
 ```dax
@@ -169,7 +185,6 @@ This report is connected live to a Microsoft Fabric Direct Lake semantic model, 
 
 ## Author
 
-## Author
 
 Sumit Kale — [LinkedIn](https://www.linkedin.com/in/sumit-kale-773704261) 
 [GitHub](https://github.com/sumeet582004)
