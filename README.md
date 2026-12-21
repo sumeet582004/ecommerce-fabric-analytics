@@ -134,14 +134,28 @@ Compares revenue with the same period last year (YoY) and with the previous mont
 Previous Year Revenue =
 CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(dim_date[Date]))
 
-YoY Revenue Growth % =
-DIVIDE([Total Revenue] - [Previous Year Revenue], [Previous Year Revenue])
+YoY Revenue Growth % = 
+VAR CurrentYearRev = [Total Revenue]
+VAR PrevYearRev = 
+    CALCULATE(
+        [Total Revenue],
+        SAMEPERIODLASTYEAR(dim_date[Date])
+    )
+RETURN 
+    DIVIDE(CurrentYearRev - PrevYearRev, PrevYearRev,0)
 
 Previous Month Revenue =
 CALCULATE([Total Revenue], PREVIOUSMONTH(dim_date[Date]))
 
 MoM Revenue Growth % =
-DIVIDE([Total Revenue] - [Previous Month Revenue], [Previous Month Revenue])
+VAR CurrentMonthRev = [Total Revenue]
+VAR PrevMonthRev = 
+    CALCULATE(
+        [Total Revenue],
+        DATEADD(dim_date[Date], -1, MONTH)
+    )
+RETURN 
+    DIVIDE(CurrentMonthRev - PrevMonthRev, PrevMonthRev)
 ```
 
 ### 3. Repeat Customers
